@@ -27,6 +27,7 @@ angle_2 = -30
 angle_3 = -20
 # Main program loop
 running = True
+selected_joint = 0
 while running:
   for event in pygame.event.get():
     if event.type == pygame.QUIT:
