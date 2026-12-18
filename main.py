@@ -29,9 +29,41 @@ angle_3 = -20
 running = True
 selected_joint = 0
 while running:
-  for event in pygame.event.get():
-    if event.type == pygame.QUIT:
-      runnning = False
+  
+    for event in pygame.event.get():
+
+        if event.type == pygame.QUIT:
+            running = False
+
+        if event.type == pygame.KEYDOWN:
+
+            if event.key == pygame.K_1:
+                selected_joint = 0
+
+            elif event.key == pygame.K_2:
+                selected_joint = 1
+
+            elif event.key == pygame.K_3:
+                selected_joint = 2
+
+            elif event.key == pygame.K_RIGHT:
+
+                if selected_joint == 0:
+                    angle_1 += 5
+                elif selected_joint == 1:
+                    angle_2 += 5
+                elif selected_joint == 2:
+                    angle_3 += 5
+
+            elif event.key == pygame.K_LEFT:
+
+                if selected_joint == 0:
+                    angle_1 -= 5
+                elif selected_joint == 1:
+                    angle_2 -= 5
+                elif selected_joint == 2:
+                    angle_3 -= 5
+
   screen.fill(BLACK)
   # Calculate first joint
   x1 = BASE_X + ARM_1 * math.cos(math.radians(angle_1))
